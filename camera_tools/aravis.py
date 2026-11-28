@@ -94,7 +94,7 @@ class AravisCamera(Camera):
 
     def get_exposure_increment(self) -> Optional[float]:
         try:
-            inc = self.cam.get_gain_increment()
+            inc = self.cam.get_exposure_time_increment()
         except Exception as e:
             print(f"Could not get increment: {e}")
             inc = 1.0
@@ -260,6 +260,10 @@ class AravisCamera(Camera):
     def get_frame(self) -> NDArray:
 
         buffer = self.stream.pop_buffer()
+        while (status := buffer.get_status()) != Aravis.BufferStatus.SUCCESS:
+            print(f"Dropped incomplete frame: {status}")
+            self.stream.push_buffer(buffer)
+            buffer = self.stream.pop_buffer()
         h = buffer.get_image_height()
         w = buffer.get_image_width()
         raw_pixeldata = buffer.get_image_data()
