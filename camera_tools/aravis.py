@@ -41,6 +41,9 @@ class AravisCamera(Camera):
         
         # open camera
         self.cam = Aravis.Camera.new(dev_id)
+        if self.cam.is_uv_device():
+            # async mode stops reading from the camera when no buffer is free
+            self.cam.uv_set_usb_mode(Aravis.UvUsbMode.SYNC)
 
         # basic config
         self.cam.set_acquisition_mode(Aravis.AcquisitionMode.CONTINUOUS)
