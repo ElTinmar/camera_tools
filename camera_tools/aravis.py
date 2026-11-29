@@ -288,6 +288,10 @@ class AravisCamera(Camera):
         self.stream.push_buffer(buffer)
         return frame
 
+    def flush(self) -> None:
+        while (buffer := self.stream.try_pop_buffer()) is not None:
+            self.stream.push_buffer(buffer)
+
     def get_num_channels(self) -> int:
         return 1
     

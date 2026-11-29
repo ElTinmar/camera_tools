@@ -124,6 +124,11 @@ class OpenCV_Webcam(Camera):
 
     def stop_acquisition(self) -> None:
         pass
+
+    def flush(self) -> None:
+        # backends without a frame queue report a buffer size <= 0
+        for _ in range(int(self.camera.get(cv2.CAP_PROP_BUFFERSIZE))):
+            self.camera.grab()
     
     def set_config(self, fourcc: int, width: int, height: int, fps: float) -> None:
         self.camera.set(cv2.CAP_PROP_FOURCC, fourcc)

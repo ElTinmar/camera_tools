@@ -42,6 +42,9 @@ class Camera(ABC):
     def get_frame(self) -> NDArray:
         pass
 
+    def flush(self) -> None:
+        pass
+
     @abstractmethod
     def exposure_available(self) -> bool:
         pass
